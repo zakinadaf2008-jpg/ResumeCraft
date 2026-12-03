@@ -1,26 +1,24 @@
 # ResumeCraft
 
-ResumeCraft helps college students and fresh graduates turn coursework, skills, and projects into a professional resume. Users can create several versions, see edits in a live preview, save private drafts, and download a selectable-text A4 PDF.
+ResumeCraft helps college students and fresh graduates turn coursework, skills, and projects into a professional resume. Users can create, edit, duplicate, and delete multiple resume versions directly in their browser, see edits in a live preview, persist drafts automatically via `localStorage`, and download a selectable-text A4 PDF—with no login or backend required.
 
-## Workshop scope
+## Scope
 
-- **P0 workshop demo:** Public landing page with a sample resume, email registration and login, private dashboard, create/edit/delete, five core editor sections, Classic template, responsive preview, explicit Save draft, and PDF download.
-- **P1 product MVP completion:** Work experience, certifications, and Modern template. Start these after the P0 hosted walkthrough passes.
+- **Core standalone builder (P0):** Public landing page with a sample resume, direct access to the dashboard and editor without authentication, create/edit/duplicate/delete resumes, automatic `localStorage` persistence, five core editor sections, Classic template, responsive live preview, and A4 PDF download.
+- **Extended MVP (P1):** Work experience, certifications, and Modern template (added after P0 standalone checks pass).
 
 ## Local setup
 
-This project currently contains planning documents. The following commands apply once the workshop starter exists and has a package manifest and lockfile.
-
-1. Install the Node.js version selected and tested by the facilitator. Use the same major version locally and in Vercel. Clone the workshop GitHub repository and open its root.
-2. Copy the project URL and browser publishable key from the intended Supabase project into a local, untracked `.env.local` as `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Apply the database migration and configure Auth as described in [DEPLOYMENT.md](DEPLOYMENT.md).
-3. Run `npm ci`, then `npm run dev`. Open the URL printed by Vite. Use the two individually assigned test accounts when verifying access isolation.
+1. Install Node.js 20.19+ (see `.nvmrc`). Clone the repository and open its root.
+2. Run `npm install` (or `npm ci` with the lockfile), then `npm run dev`.
+3. Open the URL printed by Vite. No environment variables, API keys, or database setup are required.
 
 | Command | Purpose |
 |---|---|
-| `npm ci` | Install the dependencies pinned in the starter lockfile. |
+| `npm ci` | Install the dependencies pinned in the lockfile. |
 | `npm run dev` | Run the Vite development server. |
-| `npm run build` | Run the starter's production build, including its TypeScript check. |
-| `npm run preview` | Serve the built bundle locally for a production-build smoke test. |
+| `npm run build` | Run the production build, including the TypeScript check (`tsc -b && vite build`). |
+| `npm run preview` | Serve the built `dist/` bundle locally for a production-build smoke test. |
 
 ## Project documents
 
@@ -28,9 +26,9 @@ This project currently contains planning documents. The following commands apply
 |---|---|
 | [PRD.md](PRD.md) | Scope and acceptance criteria |
 | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Visual tokens, screen patterns, and accessibility |
-| [TECH_STACK.md](TECH_STACK.md) | Approved tools and responsibilities |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Routes, data, authentication, and PDF flow |
+| [TECH_STACK.md](TECH_STACK.md) | Approved frontend tools and responsibilities |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Routes, `localStorage` persistence, and PDF flow |
 | [AGENTS.md](AGENTS.md) | Development rules for contributors and coding agents |
 | [TASKS.md](TASKS.md) | Implementation order and phase gates |
-| [TESTING.md](TESTING.md) | Workshop test cases and release checks |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | GitHub, Supabase, Vercel, and environment setup |
+| [TESTING.md](TESTING.md) | Test cases and release checks |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | GitHub and standalone Vercel deployment setup |

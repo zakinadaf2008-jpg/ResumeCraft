@@ -1,6 +1,4 @@
 import { createBrowserRouter } from 'react-router-dom';
-import { ProtectedRoute } from './ProtectedRoute';
-import { AuthPage } from '../pages/AuthPage';
 import { DashboardPage } from '../pages/DashboardPage';
 import { EditorPage } from '../pages/EditorPage';
 import { LandingPage } from '../pages/LandingPage';
@@ -12,36 +10,16 @@ export const router = createBrowserRouter([
     element: <LandingPage />,
   },
   {
-    path: '/login',
-    element: <AuthPage mode="login" />,
-  },
-  {
-    path: '/register',
-    element: <AuthPage mode="register" />,
-  },
-  {
     path: '/resumes',
-    element: (
-      <ProtectedRoute>
-        <DashboardPage />
-      </ProtectedRoute>
-    ),
+    element: <DashboardPage />,
   },
   {
     path: '/resumes/new',
-    element: (
-      <ProtectedRoute>
-        <EditorPage />
-      </ProtectedRoute>
-    ),
+    element: <EditorPage />,
   },
   {
     path: '/resumes/:resumeId',
-    element: (
-      <ProtectedRoute>
-        <EditorPage />
-      </ProtectedRoute>
-    ),
+    element: <EditorPage />,
   },
   {
     path: '*',
